@@ -96,7 +96,7 @@ These are fixed in the code, not config keys.
 | Arguments | A JSON object of at most 10,000 characters |
 | A result | The first 50 items are read. An image, an audio clip or a resource becomes a placeholder and nothing is fetched. The text is cut at 8,000 characters |
 | A tool's description | Cut at 1,000 characters |
-| A tool's schema | An object schema of at most 4,000 characters as JSON, or the tool is not offered |
+| A tool's schema | An object schema of at most 8,000 characters as JSON, or the tool is not offered |
 | A server's tool list | At most 10 pages; a named tool past the first 1,000 entries is not offered |
 | Opening a server | 10 seconds for the handshake and the tool list together |
 | One call | 30 seconds |
@@ -132,7 +132,7 @@ A review that opened its servers, or skipped them for a fork, records in `review
 | `open_<code>` | The server could not be opened, for example `open_http_401`, `open_timeout`, `open_protocol_version` or `open_no_tools` |
 | `tool_not_listed` | A named tool is not in the server's list |
 | `tool_name_too_long`, `tool_name_collision` | A named tool's function name is over 64 characters, or clashes with another |
-| `tool_bad_schema`, `tool_schema_too_large` | A named tool's schema is not an object schema, or is over 4,000 characters as JSON |
+| `tool_bad_schema`, `tool_schema_too_large` | A named tool's schema is not an object schema, or is over 8,000 characters as JSON |
 | `call_<code>` | A call failed, for example `call_timeout`, `call_session_lost` or `call_rpc_32602` |
 | `model_refused_tools` | The model endpoint refused the tools |
 | `no_room` | The tools did not fit the input budget |

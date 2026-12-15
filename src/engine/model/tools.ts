@@ -10,7 +10,7 @@ import { deleteToken, stripControl, wrapData } from '../context/untrusted.ts';
 
 export const TOOL_NAME_CHARS = 64;               // the longest function name an endpoint takes
 export const TOOL_DESCRIPTION_CHARS = 1_000;
-export const TOOL_SCHEMA_CHARS = 4_000;          // of the schema as JSON text
+export const TOOL_SCHEMA_CHARS = 8_000;          // of the schema as JSON text
 export const TOOL_RESULT_CHARS = 8_000;          // of one result's text
 export const TOOL_ITEMS_READ = 50;               // items of one result that are read
 export const RESULT_EMPTY = 'The tool returned nothing.';

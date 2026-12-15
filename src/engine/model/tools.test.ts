@@ -21,7 +21,7 @@ const notOffered = (subject: string, reason: string) => ({ stage: 'tools', actio
 test('the limits are those of the plan', () => {
   assert.deepEqual(
     [TOOL_NAME_CHARS, TOOL_DESCRIPTION_CHARS, TOOL_SCHEMA_CHARS, TOOL_RESULT_CHARS, TOOL_ITEMS_READ],
-    [64, 1_000, 4_000, 8_000, 50],
+    [64, 1_000, 8_000, 8_000, 50],
   );
 });
 
@@ -124,7 +124,7 @@ test('a schema that is no object schema, or over the limit, keeps its tool from 
     assert.equal(answer.problem, 'tool_bad_schema');
     assert.deepEqual(answer.audit, [notOffered('docs/search', 'bad_schema')]);
   }
-  const wrongAndLarge = offerTools('docs', ['search'], [tool('search', { inputSchema: { type: 'string', description: 'x'.repeat(5_000) } })], none);
+  const wrongAndLarge = offerTools('docs', ['search'], [tool('search', { inputSchema: { type: 'string', description: 'x'.repeat(9_000) } })], none);
   assert.equal(wrongAndLarge.problem, 'tool_bad_schema');
   const tooDeep =offerTools('docs', ['search'], [tool('search', { inputSchema: deep })], none);
   assert.deepEqual(tooDeep.offered, []);
@@ -136,10 +136,10 @@ test('a schema that is no object schema, or over the limit, keeps its tool from 
     assert.equal(JSON.stringify(s).length, length);
     return s;
   };
-  const over = offerTools('docs', ['search'], [tool('search', { inputSchema: sized(4_001) })], none);
+  const over = offerTools('docs', ['search'], [tool('search', { inputSchema: sized(8_001) })], none);
   assert.equal(over.problem, 'tool_schema_too_large');
   assert.deepEqual(over.audit, [notOffered('docs/search', 'schema_too_large')]);
-  const at = offerTools('docs', ['search'], [tool('search', { inputSchema: sized(4_000) })], none);
+  const at = offerTools('docs', ['search'], [tool('search', { inputSchema: sized(8_000) })], none);
   assert.equal(at.problem, null);
   assert.equal(at.offered.length, 1);
 
